@@ -1,0 +1,34 @@
+# Node.js
+node_modules/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+.vscode/
+
+# Angular
+.angular/
+dist/
+
+# Environment files
+.env
+.env.*
+
+# Logs
+*.log
+
+# Archives
+*.rar
+
+# Local comparison file - do not upload
+icTherapysrcappsongsong.component.ts
+
+# Python virtual environments and cache
+ML/.venv/
+**/__pycache__/
+*.pyc

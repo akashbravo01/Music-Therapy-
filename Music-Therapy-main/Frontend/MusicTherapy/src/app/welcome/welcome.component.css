@@ -1,0 +1,23 @@
+h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #a18cd1 0%, #2575fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    position: absolute;
+    top: 30%;
+    left: 30%;
+    text-shadow: 0 4px 24px rgba(106,17,203,0.18);
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: auto;
+    height: 100%;
+}

@@ -1,0 +1,73 @@
+<div class="center-wrapper">
+  <p id="name">{{name}}</p>
+  <h1>My Therapy</h1>
+  <table class="table table-dark">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Email</th>
+        <th>Disorder</th>
+        <th>Date of Diagonises</th>
+        <th>Time of Diagonises</th>
+      </tr>
+    </thead>
+    <tbody *ngFor="let disorder of disorders">
+      <tr>
+        <td>{{disorder._id}}</td>
+        <td>{{disorder.email}}</td>
+        <td>{{disorder.disorder}}</td>
+        <td>{{disorder.date}}</td>
+        <td>{{disorder.time}}</td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>Song</h2>
+  <iframe
+    *ngIf="youtubeUrl"
+    [src]="youtubeUrl"
+    width="560"
+    height="315"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+
+  <!-- Language selector placed below video -->
+  <label for="language">Select Language:</label>
+  <select id="language" class="form-select" [(ngModel)]="selectedLanguage" (change)="onLanguageChange()">
+    <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
+  </select>
+  <div *ngIf="song">
+    <p>Recommended Song: {{ song }}</p>
+  </div>
+
+  <!-- Recommend More Songs Dropdown Button -->
+  <div class="dropdown" style="margin-bottom: 16px;">
+    <button class="btn btn-outline-dark dropdown-toggle" type="button" (click)="toggleDropdown()">
+      Recommend More Songs
+    </button>
+    <ul class="dropdown-menu show" *ngIf="showDropdown" style="width:300px;max-width:90vw;">
+      <li *ngFor="let s of moreSongs">
+        <a class="dropdown-item" href="#" (click)="selectRecommendedSong(s); $event.preventDefault()">{{ s }}</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Schedule Therapy form -->
+  <h3>Schedule Therapy</h3>
+  <form (ngSubmit)="OnSubmit(myform)" #myform="ngForm">
+    <select class="form-select" [(ngModel)]="selectedHr" name="hr">
+      <option value="null" disabled selected>--Hr--</option>
+      <option *ngFor="let hr of [1,2,3,4,5,6,7,8,9,10,11,12]">{{hr}}</option>
+    </select>
+    <select class="form-select" [(ngModel)]="selectedMin" name="min">
+      <option value="null" disabled selected>--Min--</option>
+      <option *ngFor="let min of [5,10,15,20,25,30,35,40,45,50,55,0]">{{min < 10 ? '0' + min : min}}</option>
+    </select>
+    <select class="form-select" [(ngModel)]="selectedAmPm" name="ampm">
+      <option value="null" disabled selected>--AM/PM--</option>
+      <option value="AM">AM</option>
+      <option value="PM">PM</option>
+    </select>
+    <button class="btn btn-outline-dark">Confirm Therapy</button>
+  </form>
+</div>

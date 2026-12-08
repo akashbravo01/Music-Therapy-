@@ -1,0 +1,33 @@
+Input to Disease Prediction System (using Random Forest)
+
+Input (From Frontend via API /predict) in json format 
+
+{
+  "symptoms": ["Fatigue", "Anxiety", "Insomnia"]
+}
+
+Output (Response from /predict) in json format 
+A predicted disorder:
+
+
+{
+  "disorder_rfc": "Depression"
+}
+
+
+Music Recommendation System
+
+Input (From Frontend via API /recommend)
+
+{
+  "song": "Calm Ocean Waves"
+} 
+
+
+[
+  "Relaxing Piano Music",
+  "Ocean Meditation",
+  "Calm Guitar",
+  "Nature Sounds",
+  "Peaceful Rain"
+]
